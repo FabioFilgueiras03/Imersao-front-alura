@@ -1,0 +1,360 @@
+/* Reset CSS - Remove margens e preenchimentos padrão de todos os elementos */
+* {
+    margin: 0;
+    /* Remove margem externa de todos os elementos */
+    padding: 0;
+    /* Remove preenchimento interno de todos os elementos */
+    box-sizing: border-box;
+    /* Inclui padding e border na largura/altura total do elemento */
+}
+
+/* Estilos do corpo da página */
+:root {
+    --bg: linear-gradient(135deg, #141414 0%, #0f0f0f 100%);
+    --text: #ffffff;
+    --subtext: #b3b3b3;
+    --border: #e50914;
+    --hover-shadow: rgba(229, 9, 20, 0.4);
+    --default-shadow: rgba(0, 0, 0, 0.3);
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+}
+
+body.light-mode {
+    --bg: linear-gradient(135deg, #ffffff 0%, #e8e8e8 100%);
+    --text: #161616;
+    --subtext: #555555;
+    --border: #ff4500;
+    --hover-shadow: rgba(255, 69, 0, 0.35);
+    --default-shadow: rgba(0, 0, 0, 0.08);
+}
+
+body.dark-mode {
+    --bg: linear-gradient(135deg, #141414 0%, #0f0f0f 100%);
+    --text: #ffffff;
+    --subtext: #b3b3b3;
+    --border: #e50914;
+    --hover-shadow: rgba(229, 9, 20, 0.4);
+    --default-shadow: rgba(0, 0, 0, 0.3);
+}
+
+/* Container principal */
+main {
+    width: 100%;
+    /* Largura total */
+    max-width: 1200px;
+    /* Largura máxima para telas grandes */
+    padding: 60px 40px;
+    /* Espaçamento interno: 60px cima/baixo, 40px esquerda/direita */
+    text-align: center;
+    /* Alinhamento central do texto */
+}
+
+/* Cabeçalho da página */
+header {
+    margin-bottom: 80px;
+    /* Margem inferior de 80px */
+    position: relative;
+}
+
+#themeToggle {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    width: 46px;
+    height: 26px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: #444;
+    cursor: pointer;
+    outline: none;
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+    transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+body.light-mode #themeToggle {
+    background: #ffd700;
+    border-color: #f9be00;
+}
+
+#themeToggle:focus {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5);
+}
+
+/* Título principal */
+h1 {
+    font-size: 3.5rem;
+    /* Tamanho da fonte: 3.5 vezes o padrão */
+    font-weight: 400;
+    /* Peso da fonte normal (não negrito) */
+    letter-spacing: -0.5px;
+    /* Espaçamento entre letras reduzido */
+    color: var(--text);
+    /* Cor do texto conforme tema */
+    margin-bottom: 10px;
+    /* Margem inferior de 10px */
+}
+
+/* Container dos perfis */
+.profiles {
+    display: flex;
+    /* Layout flexível */
+    gap: 60px;
+    /* Espaçamento entre itens de 60px */
+    justify-content: center;
+    /* Alinhamento horizontal central */
+    align-items: center;
+    /* Alinhamento vertical central */
+    flex-wrap: wrap;
+    /* Permite quebra de linha em telas pequenas */
+    max-width: 800px;
+    /* Largura máxima de 800px */
+    margin: 0 auto;
+    /* Centraliza horizontalmente com margem automática */
+}
+
+/* Remove marcação de lista para .profile-list */
+ul.profile-list {
+    list-style: none; /* Remove bullets da lista */
+    padding: 0; /* Remove padding padrão da lista */
+    margin: 0; /* Remove margin padrão da lista */
+    display: flex; /* Exibe em linha para telas grandes */
+    flex-wrap: wrap; /* Permite quebra em múltiplas linhas quando necessário */
+    justify-content: center; /* Mantém alinhado no centro */
+    gap: 1rem; /* Espaçamento entre itens */
+
+}
+
+.profile-item {
+    margin: 0; /* Garante espaçamento consistente nos itens */
+}
+
+@media (max-width: 900px) {
+    ul.profile-list {
+        display: grid; /* Usa grid para 2 colunas em celular */
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2 colunas de largura igual */
+        gap: 20px; /* Espaçamento entre itens */
+        justify-items: center;
+    }
+}
+
+/* Elemento figure (cada perfil) */
+figure {
+    cursor: pointer;
+    /* Cursor de mão ao passar o mouse */
+    text-align: center;
+    /* Alinhamento central do conteúdo */
+    transition: all 0.25s ease;
+    /* Transição suave de 0.25s para todas as propriedades */
+    position: relative;
+    /* Posicionamento relativo para elementos filhos absolutos */
+}
+
+/* Efeito hover no figure - escala sutil */
+figure:hover {
+    transform: scale(1.05);
+    /* Aumenta ligeiramente o tamanho */
+}
+
+/* Pseudo-elemento ::after para criar borda vermelha no hover */
+figure:hover::after {
+    content: '';
+    /* Conteúdo vazio para criar o elemento */
+    position: absolute;
+    /* Posicionamento absoluto */
+    top: -10px;
+    /* 10px acima do figure */
+    left: -10px;
+    /* 10px à esquerda do figure */
+    right: -10px;
+    /* 10px à direita do figure */
+    bottom: -10px;
+    /* 10px abaixo do figure */
+    border: 2px solid var(--border);
+    /* Borda com cor conforme tema */
+    border-radius: 12px;
+    /* Bordas arredondadas */
+    pointer-events: none;
+    /* Não interfere nos cliques */
+    z-index: -1;
+    /* Fica atrás do conteúdo */
+}
+
+/* Imagens dos perfis */
+figure img {
+    width: 168px;
+    /* Largura fixa de 168px */
+    height: 168px;
+    /* Altura fixa de 168px */
+    border-radius: 4px;
+    /* Bordas levemente arredondadas */
+    object-fit: cover;
+    /* Cobre toda a área mantendo proporção */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    /* Sombra sutil */
+    transition: all 0.25s ease;
+    /* Transição suave */
+}
+
+/* Efeito hover nas imagens */
+figure:hover img {
+    box-shadow: 0 8px 30px rgba(229, 9, 20, 0.4);
+    /* Sombra vermelha mais intensa */
+    transform: translateY(-2px);
+    /* Move ligeiramente para cima */
+}
+
+/* Legendas das imagens */
+figcaption {
+    margin-top: 20px;
+    /* Margem superior de 20px */
+    font-size: 1.125rem;
+    /* Tamanho da fonte 1.125 vezes o padrão */
+    font-weight: 400;
+    /* Peso normal */
+    color: var(--subtext);
+    /* Cor de subtexto conforme tema */
+    transition: color 0.25s ease;
+    /* Transição suave da cor */
+}
+
+/* Efeito hover nas legendas */
+figure:hover figcaption {
+    color: #ffffff;
+    /* Muda para branco no hover */
+}
+
+/* Media queries para responsividade */
+
+/* Tablets e telas menores */
+@media (max-width: 1024px) {
+    .profiles {
+        gap: 50px;
+        /* Reduz espaçamento entre perfis */
+    }
+
+    figure img {
+        width: 140px;
+        /* Reduz largura das imagens */
+        height: 140px;
+        /* Reduz altura das imagens */
+    }
+}
+
+/* Tablets e celulares grandes */
+@media (max-width: 768px) {
+    main {
+        padding: 40px 20px;
+        /* Reduz padding do container principal */
+    }
+
+    h1 {
+        font-size: 2.5rem;
+        /* Reduz tamanho do título */
+    }
+
+    .profiles {
+        gap: 40px; /* Reduz espaçamento entre perfis no tablet */
+    }
+
+    figure img {
+        width: 120px;
+        /* Reduz largura das imagens */
+        height: 120px;
+        /* Reduz altura das imagens */
+    }
+
+        /* Reduz espaçamento entre perfis */
+    }
+
+    figure img {
+        width: 120px;
+        /* Reduz largura das imagens */
+        height: 120px;
+        /* Reduz altura das imagens */
+    }
+
+    figcaption {
+        font-size: 1rem;
+        /* Reduz tamanho da fonte das legendas */
+    }
+
+/* Celulares pequenos */
+@media (max-width: 480px) {
+    main {
+        padding: 30px 15px;
+        /* Ajuste de padding em telas pequenas */
+    }
+
+    .profiles {
+        gap: 24px;
+        /* Espaçamento mínimo entre perfis */
+    }
+
+    figure img {
+        width: 92px;
+        /* Largura mínima das imagens */
+        height: 92px;
+        /* Altura mínima das imagens */
+    }
+
+    h1 {
+        font-size: 1.8rem;
+        /* Tamanho mínimo do título */
+    }
+}
+
+@media (max-width: 360px) {
+    main {
+        padding: 24px 12px;
+        /* Mais redução em smartphones compactos */
+    }
+
+    h1 {
+        font-size: 1.6rem;
+        /* Ajuste de fonte para telas menores */
+    }
+
+    .profiles {
+        gap: 18px;
+    }
+
+    figure img {
+        width: 84px;
+        height: 84px;
+    }
+
+    figcaption {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 320px) {
+    .profiles {
+        gap: 14px;
+    }
+
+    figure img {
+        width: 76px;
+        height: 76px;
+    }
+
+    figcaption {
+        font-size: 0.9rem;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <!-- Cabeçalho do documento com meta e título -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix</title>
+    <!-- Importa o CSS principal para estilos visuais -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main>
+        <header>
+            <h1>Quem está assistindo?</h1>
+            <!-- Botão para alternar tema claro/escuro -->
+            <button id="themeToggle" onclick="toggleTheme()" aria-label="Alternar tema" type="button"></button>
+        </header>
+        <section class="profiles" aria-label="Perfis de usuário disponíveis">
+            <ul class="profile-list">
+                <li class="profile-item" data-profile-name="Fábio Luiz" data-profile-img="/assets/perfil-1.jpg">
+                    <a href="catalogo/catalogo.html">
+                    <figure>
+                        <img src="assets/perfil-1.jpg" alt="Avatar do Perfil 1">
+                        <figcaption>Fábio Luiz</figcaption>
+                    </figure>
+                    </a>
+                </li>
+                <li class="profile-item" data-profile-name="Luiz Miguel" data-profile-img="/assets/perfil-2.jpg">
+                    <a href="catalogo/catalogo.html">
+                    <figure>
+                        <img src="assets/perfil-2.jpg" alt="Avatar do Perfil 2">
+                        <figcaption>Luiz Miguel</figcaption>
+                    </figure>
+                    </a>
+                </li>
+                <li class="profile-item" data-profile-name="Meirielly" data-profile-img="/assets/perfil-3.png">
+                    <a href="catalogo/catalogo.html">
+                    <figure>
+                        <img src="assets/perfil-3.png" alt="Avatar do Perfil 3">
+                        <figcaption>Meirielly</figcaption>
+                    </figure>
+                    </a>
+                </li>
+                <li class="profile-item" data-profile-name="Aparecida Filgueiras" data-profile-img="/assets/perfil-3.png">
+                    <a href="catalogo/catalogo.html">
+                    <figure>
+                        <img src="assets/perfil-3.png" alt="Avatar do Perfil 4">
+                        <figcaption>Aparecida Filgueiras</figcaption>
+                    </figure>
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <!-- JavaScript principal: tema e seleção de perfil -->
+    <script src="script.js"></script>
+</body>
+</html> 
